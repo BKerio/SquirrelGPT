@@ -1,5 +1,5 @@
 # SquirrelGPT
-> Generatively Pre-train a Transformer in 100 lines of Python
+**Generatively Pre-train a Transformer in 100 lines of Python**
 
 ## Overview
 
@@ -7,7 +7,7 @@ Most GPT codebases are practical before they are obvious. This one goes the othe
 
 `v1.py` is [micrograd](https://github.com/karpathy/micrograd) + [microgpt](https://gist.github.com/karpathy/8627fe009c40f57531cb18360106ce95) (inspired by [nanoGPT](https://github.com/karpathy/nanoGPT)). Run it and watch a GPT learn a tongue twister from zero knowledge about the world. Its brain starts as random numbers.
 
-> **Companion repo: [BKerio/llm](https://github.com/BKerio/llm).** The same architecture built in PyTorch at real scale (multi-head attention, a GPT-2 sized model, quantization), with one notebook per component. SquirrelGPT lets you see every single number; `llm` shows how it is done in practice. Every section below links to the matching notebook there.
+**Companion repo: [BKerio/llm](https://github.com/BKerio/llm).** The same architecture built in PyTorch at real scale (multi-head attention, a GPT-2 sized model, quantization), with one notebook per component. SquirrelGPT lets you see every single number; `llm` shows how it is done in practice. Every section below links to the matching notebook there.
 
 ## Quick Start
 
