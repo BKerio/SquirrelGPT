@@ -705,7 +705,7 @@
    "y": 737,
    "width": 372.06,
    "height": 16,
-   "text": "One layer of the model — stack these for more capacity",
+   "text": "One layer of the model: stack these for more capacity",
    "fontSize": 13,
    "fontFamily": 5,
    "textAlign": "left",

@@ -158,7 +158,7 @@ $$\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)
   <img src="./images/11-attention-one-token.png" width="95%" alt="Attention for one token: query, scores against cached keys, softmax, weighted sum of values">
 </p>
 
-In `v1.py` those five steps are lines 59–64:
+In `v1.py` those five steps are lines 59 to 64:
 
 ```python
 q, k, v = [linear(x, weights[f"layer{i}.{c}"]) for c in ["query", "key", "value"]]                          # step 1
@@ -412,10 +412,10 @@ To keep the core ideas bare, every component is the simplest version that still 
 | Autograd | scalar `Value` objects | tensor autograd on GPU | [11](https://github.com/BKerio/llm/blob/master/notebooks/11_training_and_generation.ipynb) |
 | Optimizer | RMSprop-like | AdamW | [11](https://github.com/BKerio/llm/blob/master/notebooks/11_training_and_generation.ipynb) |
 | Batching | one window per step | large batches | [11](https://github.com/BKerio/llm/blob/master/notebooks/11_training_and_generation.ipynb) |
-| Learning-rate schedule | constant | warmup, then decay | — |
-| Output layer | separate from the embeddings | often tied to the embeddings | — |
-| Numeric precision | 64-bit Python floats | bf16 mixed precision, sometimes FP8 | — |
-| Data | 197 characters | trillions of tokens | — |
+| Learning-rate schedule | constant | warmup, then decay |  |
+| Output layer | separate from the embeddings | often tied to the embeddings |  |
+| Numeric precision | 64-bit Python floats | bf16 mixed precision, sometimes FP8 |  |
+| Data | 197 characters | trillions of tokens |  |
 
 Val loss is printed alongside streamed sample text so you can *feel* the model getting better, not just read a number.
 
@@ -463,7 +463,7 @@ The sections above explain *what* the model does. This one reviews the run the w
 | Quantity | SquirrelGPT | Reference point |
 |---|---|---|
 | Parameters | 3,968 | GPT-2 small: ~124M. GPT-3: 175B (Brown et al., 2020) |
-| Unique training tokens | 177 characters | LLaMA: 1.0–1.4 trillion tokens (Touvron et al., 2023) |
+| Unique training tokens | 177 characters | LLaMA: 1.0 to 1.4 trillion tokens (Touvron et al., 2023) |
 | Parameters per training token | ~22 | compute-optimal is ~20 *tokens* per parameter (Hoffmann et al., 2022) |
 | Passes over the training data | ~90 (2,001 steps × 8 predictions ÷ 177) | large pretraining runs see most of their data once or a few times |
 | Training compute | ≈ 6·N·D ≈ 3.8 × 10⁸ FLOPs (Kaplan et al., 2020) | GPT-3: ≈ 3.1 × 10²³ FLOPs, about 10¹⁵ times more |

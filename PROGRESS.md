@@ -1,4 +1,4 @@
-# SquirrelGPT — Session Progress
+# SquirrelGPT: Session Progress
 
 ## Current State (Last Updated: June 2026)
 
@@ -13,7 +13,7 @@ Ready for review before recording. `v1.ipynb` is now the canonical course notebo
 
 ## June 2026 session: review-driven rework
 
-### Notebook (`v1.ipynb`, 52 cells) — merged from Colab copy + local, then upgraded
+### Notebook (`v1.ipynb`, 52 cells): merged from Colab copy + local, then upgraded
 - Intro compressed from 6 markdown cells to 2 (hook with before/after, no-math version, big-picture image)
 - Terminology dictionary moved to bottom as appendix (define-at-first-use instead of front-loaded glossary)
 - "You Be the Model" beat before the loss section (reader predicts `Peter Pi_`)
@@ -21,7 +21,7 @@ Ready for review before recording. `v1.ipynb` is now the canonical course notebo
 - Training loop now matches v1.py: RMSprop-style optimizer (markdown said RMSprop but code was plain SGD), 1,000 steps, `step % 100 == 0` val checks
 - Val loss averaged over 4 windows (was 1 fixed window; bounced non-monotonically and would have generated "is it broken?" comments)
 - Loss curve plot cell (train noisy + val + random-guessing line; matplotlib for plotting only)
-- NEW section 9: attention heatmap for "Peter Pi" via `gpt_forward(..., return_attention=True)` — clear sparse lower-triangular structure, final `i` attends to `P`
+- NEW section 9: attention heatmap for "Peter Pi" via `gpt_forward(..., return_attention=True)`; clear sparse lower-triangular structure, final `i` attends to `P`
 - NEW section 10: play cells + temperature TRY IT (temperature param added to generate_text)
 - NEW section 11: train-on-your-own-text instructions
 - `txt` synced to v1.py version (newlines + "Where's") so vocab stays 24 and params 3,968, matching the diagrams
@@ -40,10 +40,10 @@ Ready for review before recording. `v1.ipynb` is now the canonical course notebo
 
 ### Diagrams (all 7 re-rendered at 2x from .excalidraw via headless Chrome + excalidraw 0.18)
 - `02-chain-rule`: removed stray red lines; backward red arrows now flow along the actual graph edges with grad multipliers at the ops ("grad ×(2·sum) = ×10", "grad ×1 to each")
-- `04-attention`: added grayed crossed-out future token ("can't look ahead!") — causality now visible; caption extended
+- `04-attention`: added grayed crossed-out future token ("can't look ahead!"), so causality is now visible; caption extended
 - `06-full-gpt`: parameter box completed (was authored with literal "..."): 384+128+1,024+2,048+384 = 3,968
-- `07-training-loop`: NEW — forward/loss/backward/update cycle, "repeat ×1,000" center
-- Render pipeline (rebuild any PNG): `/tmp/exca/render.py` pattern — exportToSvg from esm.sh @excalidraw/excalidraw@0.18.0 in headless Chrome, inline SVG, screenshot at computed size. Kroki.io excalidraw endpoint was down (504s).
+- `07-training-loop`: NEW. Forward/loss/backward/update cycle, "repeat ×1,000" center
+- Render pipeline (rebuild any PNG): `/tmp/exca/render.py` pattern: exportToSvg from esm.sh @excalidraw/excalidraw@0.18.0 in headless Chrome, inline SVG, screenshot at computed size. Kroki.io excalidraw endpoint was down (504s).
 
 ---
 
@@ -55,7 +55,7 @@ Ready for review before recording. `v1.ipynb` is now the canonical course notebo
 
 ## Pending
 
-- [ ] User review, then: commit + push (the notebook references `images/07-training-loop.png` via raw GitHub URL — 404s until pushed; edited diagrams show stale until pushed)
+- [ ] User review, then: commit + push (the notebook references `images/07-training-loop.png` via raw GitHub URL, which 404s until pushed; edited diagrams show stale until pushed)
 - [ ] After push: `gog upload v1.ipynb -a infatoshi@gmail.com --replace=133_4cWN8nQJ-4DyAFUaz4dRMOcGccNVY` (updates the Colab file in place, link preserved)
 - [ ] Record the video following `planning.md`
 - [ ] Record a short "Python idioms" aside (range, zip, enumerate, one-line loops/comprehensions) for beginners; slot it early, before the Value class
@@ -67,10 +67,10 @@ Ready for review before recording. `v1.ipynb` is now the canonical course notebo
 
 ### Explaining `backward()` to students:
 
-**Part 1 — Why topological sort?**
+**Part 1. Why topological sort?**
 > "You can't compute the gradient for `a` until you've computed the gradient for the nodes that depend on `a`. Topological sort gives us the right order: process parents before children."
 
-**Part 2 — The code:**
+**Part 2. The code:**
 ```python
 def build_order(node):
     if node not in visited:
@@ -81,7 +81,7 @@ def build_order(node):
 ```
 > "This is depth-first search. 'Before I add myself, make sure all my children are there.' When reversed, parents come before children."
 
-**Part 3 — Gradient flow:**
+**Part 3. Gradient flow:**
 ```python
 for node in reversed(topo_order):
     for child, local_grad in zip(node.children, node.local_grads):
