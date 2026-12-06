@@ -4,7 +4,7 @@
 
 Ready for review before recording. `v1.ipynb` is now the canonical course notebook (52 cells), `v1.py` is the 98-line trophy artifact, and all 7 diagrams render from `.excalidraw` sources via a headless pipeline.
 
-### Positioning (locked in).
+### Positioning (locked in)
 - **Notebook = the course.** Readable expanded code, explanations, diagrams, experiments. Teach and record from this.
 - **v1.py = the trophy.** Comment-free compressed form, revealed at the end ("everything you learned, on one screen"). Never walk beginners through the golfed code line by line.
 - True audience: knows basic Python, knows zero ML. Intro speech order for the video: cold open (terminal demo) -> 30-45s motivation -> roadmap.
